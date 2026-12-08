@@ -92,3 +92,124 @@ classDiagram
     LibrarySystem o-- Resource
     LibrarySystem o-- BorrowRecord
 ```
+
+```mermaid
+classDiagram
+    class Singleton {
+        -Singleton instance$
+        -Singleton()
+        +getInstance()$ Singleton
+    }
+    Singleton --> "1" Singleton : creates
+```
+```mermaid
+classDiagram
+    class Product {
+        <<interface>>
+        +doStuff() void
+    }
+    class ConcreteProduct {
+        +doStuff() void
+    }
+    class Creator {
+        <<abstract>>
+        +factoryMethod()* Product
+        +someOperation() void
+    }
+    class ConcreteCreator {
+        +factoryMethod() Product
+    }
+    Product <|.. ConcreteProduct
+    Creator <|-- ConcreteCreator
+    ConcreteCreator ..> ConcreteProduct : creates
+```
+```mermaid
+classDiagram
+    class Context {
+        -Strategy strategy
+        +setStrategy(Strategy s) void
+        +doWork() void
+    }
+    class Strategy {
+        <<interface>>
+        +execute() void
+    }
+    class ConcreteStrategyA {
+        +execute() void
+    }
+    class ConcreteStrategyB {
+        +execute() void
+    }
+    Context o--> Strategy
+    Strategy <|.. ConcreteStrategyA
+    Strategy <|.. ConcreteStrategyB
+```
+```mermaid
+classDiagram
+    class Component {
+        <<interface>>
+        +operation() void
+    }
+    class ConcreteComponent {
+        +operation() void
+    }
+    class Decorator {
+        <<abstract>>
+        -Component wrappee
+        +Decorator(Component c)
+        +operation() void
+    }
+    class ConcreteDecorator {
+        +operation() void
+        +extraBehavior() void
+    }
+    Component <|.. ConcreteComponent
+    Component <|.. Decorator
+    Decorator o--> Component
+    Decorator <|-- ConcreteDecorator
+```
+```mermaid
+classDiagram
+    class Subject {
+        -List~Observer~ observers
+        +attach(Observer o) void
+        +detach(Observer o) void
+        +notifyObservers() void
+    }
+    class Observer {
+        <<interface>>
+        +update() void
+    }
+    class ConcreteSubject {
+        -String state
+        +getState() String
+        +setState(String s) void
+    }
+    class ConcreteObserver {
+        -ConcreteSubject subject
+        +update() void
+    }
+    Subject "1" --> "0..*" Observer : notifies
+    Subject <|-- ConcreteSubject
+    Observer <|.. ConcreteObserver
+    ConcreteObserver --> ConcreteSubject
+```
+```mermaid
+classDiagram
+    class Client
+    class Target {
+        <<interface>>
+        +request() void
+    }
+    class Adaptee {
+        +specificRequest() void
+    }
+    class Adapter {
+        -Adaptee adaptee
+        +request() void
+    }
+    Client --> Target
+    Target <|.. Adapter
+    Adapter --> Adaptee
+```
+
